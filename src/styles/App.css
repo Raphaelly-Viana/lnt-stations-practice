@@ -1,0 +1,1733 @@
+
+/* NES LNT - Modern Layout */
+
+:root {
+  font-family: Arial, sans-serif;
+  color: #252d38;
+  background-color: #f3f5f8;
+
+  --button-color: #252d38;
+  --button-hover: #414d5d;
+  --nes-red: #a9272c;
+}
+
+/* Main container */
+#root {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* Headings */
+h1, h2, h3 {
+  color: #252d38;
+}
+
+h1 {
+  font-size: 30px;
+}
+
+h2 {
+  font-size: 26px;
+}
+
+h3 {
+  font-size: 21px;
+}
+
+/* Buttons */
+button {
+  background-color: var(--button-color);
+  color: white;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 13px 18px;
+  margin: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.2s,
+              transform 0.2s;
+}
+
+button:hover {
+  background-color: var(--button-hover);
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Northern Electrical header */
+.app-header {
+  background: white;
+  text-align: center;
+  padding: 28px 20px;
+  border-bottom: 3px solid #e51f19;
+  margin-bottom: 30px;
+  border-radius: 12px;
+}
+
+.company-logo {
+  width: 230px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto 16px;
+}
+
+.app-header h1 {
+  color: #252d38;
+  font-size: 28px;
+  margin: 0 0 8px;
+}
+
+.app-header p {
+  color: #697586;
+  font-size: 15px;
+  margin: 0;
+}
+
+/* Station search and list */
+.station-list {
+  text-align: center;
+}
+
+.station-list input {
+  width: 100%;
+  max-width: 420px;
+  padding: 14px 16px;
+  border: 1px solid #cdd5df;
+  border-radius: 10px;
+  box-sizing: border-box;
+  font-size: 15px;
+  margin: 12px 0;
+  background: white;
+  color: #252d38;
+}
+
+.station-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(155px, 1fr));
+  gap: 14px;
+  margin-top: 25px;
+}
+
+.station-grid button {
+  background: white;
+  color: #252d38;
+  border: 1px solid #dce2e9;
+  border-left: 4px solid var(--nes-red);
+  padding: 22px 12px;
+  margin: 0;
+  text-align: left;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.station-grid button:hover {
+  background: #f9fafb;
+  border-color: var(--nes-red);
+}
+
+/* File list */
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+/* File previews */
+.file-preview {
+  background: white;
+  border: 1px solid #dce2e9;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 25px;
+}
+
+/* Inputs */
+input[type="file"] {
+  max-width: 100%;
+  color: #252d38;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  #root {
+    padding: 12px;
+  }
+
+  .app-header {
+    padding: 20px 12px;
+  }
+
+  .company-logo {
+    width: 190px;
+  }
+
+  .app-header h1 {
+    font-size: 23px;
+  }
+
+  .station-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .station-grid button {
+    padding: 18px 10px;
+    font-size: 13px;
+  }
+}
+
+
+/* ========================================
+   FOLDER SECTION
+   Main container for station folders
+   ======================================== */
+
+.folder-section {
+  margin-top: 25px;
+  text-align: left;
+}
+
+.folder-section h3 {
+  font-size: 23px;
+  margin-bottom: 20px;
+}
+
+/* ========================================
+   FOLDER GRID
+   Displays 3 folder cards per row
+   ======================================== */
+
+.folder-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* ========================================
+   FOLDER CARDS
+   White cards with NES red accents
+   ======================================== */
+
+.folder-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  background: white;
+  color: #252d38;
+
+  border: 1px solid #dce2e9;
+  border-left: 4px solid #e51f19;
+  border-radius: 12px;
+
+  padding: 22px 16px;
+  margin: 0;
+  width: 100%;
+  min-height: 85px;
+
+  text-align: left;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* Card hover effect */
+.folder-card:hover {
+  background: #f9fafb;
+  border-color: #e51f19;
+  transform: translateY(-2px);
+}
+
+/* Folder icon */
+.folder-icon {
+  font-size: 25px;
+  flex-shrink: 0;
+}
+
+/* Folder name */
+.folder-name {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Arrow on the right */
+.folder-arrow {
+  font-size: 26px;
+  color: #8a95a5;
+}
+
+/* ========================================
+   TABLET LAYOUT
+   Displays 2 folder cards per row
+   ======================================== */
+
+@media (max-width: 850px) {
+  .folder-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ========================================
+   MOBILE LAYOUT
+   Displays 1 folder card per row
+   ======================================== */
+
+@media (max-width: 500px) {
+  .folder-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .folder-card {
+    min-height: 70px;
+    padding: 16px;
+  }
+}
+
+
+/* ========================================
+   BACK BUTTON
+   Simple navigation button aligned left
+   ======================================== */
+
+.back-button {
+  display: block;
+  visibility: visible;
+  width: fit-content;
+  margin: 15px 0;
+  padding: 12px 20px;
+
+  background-color: #252d38;
+  color: white;
+  border: 1px solid #dce2e9;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* Back button hover effect */
+.back-button:hover {
+  background-color: #414d5d;
+  color: white;
+}
+
+
+/* ========================================
+   FILE GALLERY CARDS
+   Clean white cards for photos and PDFs
+   ======================================== */
+
+.file-card {
+  /* Card background and text */
+  background-color: #ffffff;
+  color: #252d38;
+
+  /* Subtle border and rounded corners */
+  border: 1px solid #dce2e9;
+  border-radius: 12px;
+
+  /* Space inside each card */
+  padding: 12px;
+  margin: 0;
+
+  /* Card dimensions */
+  width: 100%;
+  min-width: 0;
+
+  /* File name alignment */
+  text-align: center;
+  overflow-wrap: anywhere;
+
+  /* Soft shadow */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+
+  /* Smooth hover animation */
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    transform 0.2s;
+}
+
+/* ========================================
+   FILE CARD HOVER
+   Highlights the card when using a mouse
+   ======================================== */
+
+.file-card:hover {
+  background-color: #f9fafb;
+  color: #252d38;
+  border-color: #e51f19;
+  transform: translateY(-2px);
+}
+
+/* ========================================
+   FILE CARD KEYBOARD FOCUS
+   Makes keyboard navigation easier
+   ======================================== */
+
+.file-card:focus-visible {
+  outline: 2px solid #e51f19;
+  outline-offset: 3px;
+}
+
+.station-heading h2 {
+  margin: 0;
+}
+
+/* Edit Station button */
+.edit-station-button {
+  background-color: #ffffff;
+  color: #252d38;
+  border: 1px solid #dce2e9;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-weight: 600;
+}
+
+/* Highlight the button on hover */
+.edit-station-button:hover {
+  background-color: #f9fafb;
+  color: #252d38;
+  border-color: #e51f19;
+}
+
+
+/* ========================================
+   FILE UPLOAD SECTION
+   Compact and professional NES design
+   ======================================== */
+
+.file-upload {
+  background: #ffffff;
+  border: 1px solid #dce2e9;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 0 auto 24px;
+  max-width: 650px;
+  box-sizing: border-box;
+}
+
+/* Upload section title */
+.file-upload h3 {
+  text-align: center;
+  color: #252d38;
+  font-size: 18px;
+  margin: 0 0 18px;
+}
+
+/* Center both upload buttons */
+.upload-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* Photo and file selection buttons */
+.upload-action-button {
+  width: 100%;
+  min-height: 54px;
+  padding: 12px;
+  background: #ffffff;
+  color: #252d38;
+  border: 1px solid #dce2e9;
+  border-left: 4px solid #e51f19;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+/* Button hover effect */
+.upload-action-button:hover {
+  background: #fff5f5;
+  color: #252d38;
+  border-color: #e51f19;
+}
+
+/* Selected file information */
+.selected-file {
+  margin-top: 18px;
+  padding: 14px;
+  background: #f3f5f8;
+  border-radius: 9px;
+  overflow-wrap: anywhere;
+}
+
+.selected-file p {
+  margin: 6px 0;
+  color: #252d38;
+}
+
+/* Save selected file */
+.save-file-button {
+  margin-top: 12px;
+  padding: 12px 20px;
+  background: #252d38;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.save-file-button:hover {
+  background: #414d5d;
+}
+
+/* Small screen layout */
+@media (max-width: 480px) {
+  .file-upload {
+    padding: 16px;
+  }
+
+  .upload-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ========================================
+   STATION PAGE LAYOUT
+   Keeps station content aligned and organized
+   ======================================== */
+
+/* Main station content */
+.station-page {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Station navigation */
+.station-navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+/* Station title */
+.station-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.station-heading h2 {
+  margin: 0;
+  text-align: left;
+}
+
+/* Folder title */
+.station-page h3 {
+  text-align: left;
+}
+
+/* Upload section aligned with gallery */
+.station-page .file-upload {
+  width: 100%;
+  max-width: none;
+  margin: 0 0 24px;
+}
+
+/* Upload title */
+.station-page .file-upload h3 {
+  text-align: left;
+}
+
+/* Upload buttons */
+.station-page .upload-action-button {
+  margin: 0;
+}
+
+/* Gallery heading */
+.gallery-heading {
+  margin: 28px 0 16px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+  .station-page {
+    width: 100%;
+  }
+
+  .station-heading {
+    gap: 10px;
+  }
+
+  .station-heading h2 {
+    font-size: 23px;
+  }
+
+  .station-navigation {
+    margin-bottom: 18px;
+  }
+}
+
+
+/* ========================================
+   STATION PAGE FINAL ALIGNMENT
+   ======================================== */
+
+/* Remove extra margin from navigation buttons */
+.station-navigation .back-button,
+.station-navigation .edit-station-button {
+  margin: 0;
+}
+
+/* Keep folder content aligned */
+.station-folder-content {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Keep the gallery aligned with the upload area */
+.gallery-section {
+  width: 100%;
+  min-width: 0;
+  margin-top: 24px;
+}
+
+/* Align the gallery title */
+.gallery-section .gallery-heading {
+  text-align: left;
+  margin: 0 0 16px;
+}
+
+/* Add spacing below the station title */
+.station-heading {
+  margin-bottom: 24px;
+}
+
+/* Make upload buttons more compact */
+.station-page .upload-action-button {
+  min-height: 48px;
+  padding: 10px 14px;
+}
+
+/* Align icons and labels */
+.upload-button-content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* Keep comfortable spacing on mobile */
+@media (max-width: 480px) {
+  .station-page .file-upload {
+    padding: 16px;
+  }
+}
+
+
+/* ========================================
+   UPLOAD ICON ALIGNMENT
+   Keep icons and text properly aligned
+   ======================================== */
+
+.upload-button-content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  line-height: 1.4;
+}
+
+/* Camera and photo icons */
+.upload-button-content span[aria-hidden="true"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  font-size: 20px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+
+/* ========================================
+   PHOTO GALLERY
+   Responsive and professional file cards
+   ======================================== */
+
+/* Responsive gallery grid */
+.file-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(180px, 1fr)
+  );
+  gap: 16px;
+  margin-top: 12px;
+}
+
+/* Gallery card */
+.file-gallery-grid .file-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding: 10px;
+  margin: 0;
+  min-width: 0;
+  background: #ffffff;
+  color: #252d38;
+  border: 1px solid #dce2e9;
+  border-radius: 12px;
+  text-align: left;
+}
+
+/* Image thumbnail */
+.file-thumbnail {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #f3f5f8;
+}
+
+/* Document placeholder */
+.file-document-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 150px;
+  background: #f3f5f8;
+  border-radius: 8px;
+  font-size: 36px;
+}
+
+/* File name */
+.file-card-name {
+  display: block;
+  width: 100%;
+  color: #526071;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Card hover */
+.file-gallery-grid .file-card:hover {
+  background: #ffffff;
+  border-color: #e51f19;
+  transform: translateY(-2px);
+}
+
+/* Empty gallery message */
+.gallery-empty {
+  color: #697586;
+  font-size: 14px;
+  padding: 16px 0;
+}
+
+/* Mobile gallery */
+@media (max-width: 480px) {
+  .file-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .file-thumbnail,
+  .file-document-icon {
+    height: 120px;
+  }
+
+  .file-card-name {
+    font-size: 11px;
+  }
+}
+
+
+/* ========================================
+   DOCUMENT UPLOAD BUTTON
+   Keep a single upload button compact
+   ======================================== */
+
+.upload-actions:has(> :only-child) {
+  grid-template-columns: minmax(0, 240px);
+}
+
+@media (max-width: 480px) {
+  .upload-actions:has(> :only-child) {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ========================================
+   EMPTY FILE GALLERY
+   Clean empty state for all folders
+   ======================================== */
+
+.gallery-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 110px;
+  padding: 20px;
+  margin: 0;
+
+  background: #ffffff;
+  border: 1px dashed #dce2e9;
+  border-radius: 12px;
+
+  color: #697586;
+  font-size: 14px;
+  text-align: center;
+}
+
+
+/* ========================================
+   FILE PREVIEW ACTIONS
+   ======================================== */
+
+.preview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.preview-actions button {
+  margin: 0;
+}
+
+/* Highlight the PDF action */
+.fill-pdf-button {
+  background: #a9272c;
+  color: #ffffff;
+}
+
+.fill-pdf-button:hover {
+  background: #861e23;
+}
+
+
+/* ========================================
+   COMPACT DOCUMENT VIEW
+   Maximizes available screen space
+   ======================================== */
+
+/* Compact header for document mode */
+.app-header.compact-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 10px 16px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  border-bottom: 2px solid #e51f19;
+}
+
+.compact-header .company-logo {
+  width: 140px;
+  margin: 0;
+}
+
+/* Fit the document screen inside the viewport */
+#root:has(.document-mode) {
+  max-width: 1600px;
+  height: 100dvh;
+  min-height: 0;
+  padding: 12px;
+  overflow: hidden;
+}
+
+#root:has(.document-mode) > div {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+/* Expand the document workspace */
+.document-mode {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  max-width: none;
+  min-height: 0;
+  width: 100%;
+}
+
+/* Compact navigation */
+.document-mode .station-navigation {
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+
+.document-mode .back-button {
+  padding: 8px 14px;
+  font-size: 13px;
+}
+
+/* Compact station title */
+.document-mode .station-heading {
+  margin-bottom: 6px;
+  flex-shrink: 0;
+}
+
+.document-mode .station-heading h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Display long filenames without taking extra space */
+.document-filename {
+  font-size: 13px;
+  font-weight: 500;
+  color: #697586;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+
+/* Expand the preview area */
+.document-mode .station-folder-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.document-mode .file-preview {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 10px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Keep preview actions above the document */
+.document-mode .preview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px;
+  flex-shrink: 0;
+}
+
+.document-mode .preview-actions button {
+  padding: 8px 14px;
+  margin: 0;
+  font-size: 13px;
+  border-radius: 6px;
+}
+
+/* Highlight the PDF editing action */
+.document-mode .fill-pdf-button {
+  background: #e51f19;
+  color: white;
+}
+
+.document-mode .fill-pdf-button:hover {
+  background: #c81915;
+}
+
+/* Automatically fill the available document area */
+.document-frame {
+  display: block;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  border: none;
+  border-radius: 6px;
+}
+
+/* Fit photos inside the available screen space */
+.document-image-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: #f3f5f8;
+  border-radius: 6px;
+}
+
+.document-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Scroll only the PDF editing workspace */
+.document-mode .pdf-editor {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Mobile document layout */
+@media (max-width: 600px) {
+  #root:has(.document-mode) {
+    padding: 6px;
+  }
+
+  .app-header.compact-header {
+    padding: 8px 10px;
+    margin-bottom: 8px;
+  }
+
+  .compact-header .company-logo {
+    width: 115px;
+  }
+
+  .document-mode .file-preview {
+    padding: 6px;
+  }
+
+  .document-mode .preview-actions {
+    gap: 5px;
+  }
+
+  .document-mode .preview-actions button {
+    font-size: 12px;
+    padding: 9px 10px;
+  }
+
+  .document-mode .station-heading h2 {
+    font-size: 15px;
+  }
+
+  .document-filename {
+    font-size: 12px;
+  }
+}
+
+/* Compact document workspace header */
+.document-workspace {
+  position: relative;
+}
+
+.document-workspace .compact-header {
+  height: 46px;
+  box-sizing: border-box;
+  padding: 6px 12px;
+  margin-bottom: 6px;
+}
+
+.document-workspace .compact-header .company-logo {
+  width: 125px;
+}
+
+.document-mode .station-navigation {
+  position: absolute;
+  top: 7px;
+  right: 12px;
+  margin: 0;
+}
+
+.document-mode .back-button {
+  font-size: 12px;
+  padding: 7px 12px;
+}
+
+.document-mode .station-heading {
+  position: absolute;
+  top: 15px;
+  left: 155px;
+  margin: 0;
+}
+
+.document-mode .station-heading h2 {
+  font-size: 13px;
+}
+
+.document-mode .document-filename {
+  font-size: 12px;
+  text-align: left;
+  margin: 0 0 6px;
+}
+
+.document-mode .file-preview {
+  padding: 6px;
+}
+
+/* Reduce toolbar button dimensions */
+.document-mode .pdf-editor button {
+  padding: 6px 10px !important;
+  margin: 0;
+  font-size: 12px;
+  border-radius: 5px;
+}
+
+/* Responsive document header */
+@media (max-width: 480px) {
+  .document-workspace .compact-header .company-logo {
+    width: 95px;
+  }
+
+  .document-mode .station-heading {
+    position: static;
+    margin-bottom: 4px;
+  }
+
+  .document-mode .station-heading h2 {
+    font-size: 12px;
+  }
+}
+
+
+/* ========================================
+   COMPACT PDF EDITOR
+   ======================================== */
+
+.document-mode .compact-pdf-editor {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Compact editing toolbar */
+.pdf-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #ffffff;
+  padding: 6px;
+  border-bottom: 1px solid #dce2e9;
+  flex-shrink: 0;
+}
+
+.pdf-toolbar-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pdf-toolbar-spacer {
+  flex: 1;
+}
+
+.pdf-toolbar button {
+  min-height: 30px;
+  margin: 0;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* Editing tool buttons */
+.pdf-toolbar .pdf-tool {
+  background: #ffffff;
+  color: #252d38;
+  border: 1px solid #dce2e9;
+  font-weight: 500;
+  border-radius: 5px;
+}
+
+.pdf-toolbar .pdf-tool:hover {
+  background: #f3f5f8;
+  border-color: #e51f19;
+}
+
+.pdf-toolbar .pdf-tool.active {
+  background: #e51f19;
+  color: #ffffff;
+  border-color: #e51f19;
+}
+
+.pdf-toolbar button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Save and complete button */
+.pdf-toolbar .pdf-save-button {
+  background: #e51f19;
+  color: #ffffff;
+  border: 1px solid #e51f19;
+  border-radius: 5px;
+}
+
+.pdf-toolbar .pdf-save-button:hover {
+  background: #c81915;
+}
+
+/* Compact text input */
+.pdf-text-input {
+  flex: 1;
+  min-width: 150px;
+  width: auto;
+  padding: 7px 10px;
+  margin: 0;
+  font-size: 12px;
+  border: 1px solid #dce2e9;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+.pdf-text-input:focus {
+  outline: none;
+  border-color: #e51f19;
+}
+
+.pdf-tool-hint {
+  flex: 1;
+  font-size: 12px;
+  color: #697586;
+  text-align: left;
+}
+
+/* Page navigation and zoom controls */
+.pdf-page-controls,
+.pdf-zoom-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pdf-page-controls span,
+.pdf-zoom-controls span {
+  font-size: 12px;
+  white-space: nowrap;
+  min-width: 36px;
+  text-align: center;
+}
+
+/* Scrollable document workspace */
+.pdf-workspace {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  background: #e5e8ec;
+  border-radius: 5px;
+  margin-top: 6px;
+}
+
+/* Center the document at every zoom level */
+.pdf-page-container {
+  display: flex;
+  justify-content: center;
+  width: max-content;
+  min-width: 100%;
+  min-height: 100%;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.pdf-page-surface {
+  position: relative;
+  flex-shrink: 0;
+  align-self: flex-start;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  cursor: crosshair;
+  user-select: none;
+}
+
+.pdf-page-surface canvas {
+  display: block;
+  max-width: none;
+}
+
+/* Keep annotations aligned with the PDF */
+.pdf-annotation-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Editor messages */
+.pdf-error {
+  margin: 4px 0;
+  font-size: 12px;
+  color: #c62828;
+}
+
+.pdf-loading {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-size: 13px;
+  color: #697586;
+}
+
+/* Responsive mobile toolbar */
+@media (max-width: 600px) {
+  .pdf-toolbar {
+    padding: 4px;
+    gap: 5px;
+  }
+
+  .pdf-toolbar-row {
+    gap: 4px;
+  }
+
+  .pdf-text-input {
+    flex-basis: 100%;
+  }
+
+  .pdf-toolbar button {
+    font-size: 11px;
+  }
+
+  .pdf-tool-hint {
+    flex-basis: 100%;
+  }
+
+  .pdf-toolbar-spacer {
+    display: none;
+  }
+}
+
+
+/* ========================================
+   PDF TEXT FORMATTING CONTROLS
+   ======================================== */
+
+/* Font size selector */
+.pdf-font-size {
+  height: 30px;
+  width: 68px;
+  padding: 4px 6px;
+  margin: 0;
+  background: #ffffff;
+  color: #252d38;
+  border: 1px solid #dce2e9;
+  border-radius: 5px;
+  font-size: 12px;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.pdf-font-size:focus {
+  outline: none;
+  border-color: #e51f19;
+}
+
+/* Bold formatting button */
+.pdf-toolbar .pdf-bold-button {
+  min-width: 30px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Text color controls */
+.pdf-color-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 5px;
+}
+
+.document-mode .pdf-editor .pdf-color-button {
+  width: 19px;
+  height: 19px;
+  min-height: 19px;
+  padding: 0 !important;
+  margin: 0;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 0 1px #dce2e9;
+}
+
+.pdf-color-controls .pdf-color-button.selected {
+  box-shadow: 0 0 0 2px #697586;
+}
+
+.pdf-color-button:hover {
+  transform: scale(1.08);
+}
+
+
+/* ========================================
+   File Management
+======================================== */
+
+/* File card container */
+.file-card-wrapper {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+}
+
+.file-card-wrapper .file-card {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* Three-dot menu button */
+.file-menu-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 23px;
+  line-height: 1;
+  z-index: 2;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.file-menu-button:hover {
+  background: #f1f5f9;
+  color: #1e293b;
+  border-color: #cbd5e1;
+}
+
+/* File action dropdown */
+.file-action-menu {
+  position: absolute;
+  top: 46px;
+  right: 8px;
+  width: 155px;
+  padding: 5px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  z-index: 20;
+}
+
+.file-action-menu button {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 10px 12px;
+  text-align: left;
+  background: transparent;
+  color: #334155;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: none;
+}
+
+.file-action-menu button:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+/* Delete action */
+.file-action-menu .delete-file-action {
+  color: #e51f19;
+  border-top: 1px solid #e2e8f0;
+  margin-top: 4px;
+}
+
+.file-action-menu .delete-file-action:hover {
+  background: #fff1f0;
+  color: #c81e18;
+}
+
+/* ========================================
+   Move File Dialog
+======================================== */
+
+.file-modal-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 1000;
+  box-sizing: border-box;
+}
+
+.file-modal {
+  width: 100%;
+  max-width: 420px;
+  padding: 26px;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.18);
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.file-modal h3 {
+  margin: 0 0 14px;
+  color: #1e293b;
+  font-size: 20px;
+}
+
+.file-modal p {
+  margin: 0 0 22px;
+  color: #64748b;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.file-modal label {
+  display: block;
+  margin-bottom: 8px;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.file-modal select {
+  width: 100%;
+  padding: 12px;
+  background: #ffffff;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.file-modal select:focus {
+  outline: 2px solid rgba(229, 31, 25, 0.2);
+  border-color: #e51f19;
+}
+
+/* Dialog action buttons */
+.file-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.file-modal-actions button {
+  margin: 0;
+  padding: 11px 18px;
+  border-radius: 8px;
+  background: #e51f19;
+  color: #ffffff;
+}
+
+.file-modal-actions .file-cancel-button {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+}
+
+.file-modal-actions button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Mobile layout */
+@media (max-width: 480px) {
+  .file-modal {
+    padding: 20px;
+  }
+
+  .file-modal-actions button {
+    flex: 1;
+  }
+
+  .file-menu-button {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+/* Station navigation and file counts */
+.station-breadcrumb { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 18px; color:#64748b; font-size:13px; overflow-wrap:anywhere; }
+.station-breadcrumb button { background:transparent; color:#a9272c; padding:5px 0; margin:0; border:0; font-weight:600; }
+.station-breadcrumb button:hover { background:transparent; color:#861e23; text-decoration:underline; transform:none; }
+.station-breadcrumb [aria-current="page"] { color:#252d38; font-weight:600; }
+.folder-count { display:block; margin-top:5px; color:#697586; font-size:12px; font-weight:400; }
+/* Temporary operation feedback */
+.success-notice { position:fixed; bottom:24px; right:24px; z-index:1100; max-width:calc(100vw - 48px); box-sizing:border-box; background:#252d38; color:white; padding:14px 20px; border-radius:10px; box-shadow:0 4px 20px #0002; font-size:14px; }
+
+/* Station dashboard and snag management */
+.dashboard-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
+.dashboard-stat {background:white;border:1px solid #dce2e9;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.dashboard-stat span,.dashboard-stat small {font-size:12px;color:#697586;}
+.dashboard-stat strong {font-size:25px;color:#252d38;}
+.dashboard-stat .snag-open {color:#a9272c;}
+.dashboard-stat progress {width:100%;height:8px;accent-color:#27834b;}
+.snag-toggle {display:flex;justify-content:space-between;width:100%;margin:14px 0 0;background:white;color:#252d38;border:1px solid #dce2e9;border-left:4px solid #e51f19;box-sizing:border-box;font-weight:600;}
+.snag-toggle:hover {background:#f9fafb;color:#252d38;}
+.snag-panel {background:white;border:1px solid #dce2e9;border-radius:12px;padding:16px;margin-top:10px;}
+.snag-form {display:grid;gap:10px;}
+.snag-form label {display:grid;gap:5px;font-size:13px;font-weight:600;}
+.snag-form input,.snag-form textarea {font:inherit;padding:10px;border:1px solid #cdd5df;border-radius:8px;background:white;color:#252d38;box-sizing:border-box;width:100%;}
+.snag-form textarea {min-height:65px;resize:vertical;}
+.snag-form button,.snag-record button {margin:0;justify-self:start;width:fit-content;}
+.snag-record {display:grid;gap:8px;border-top:1px solid #dce2e9;padding:14px 0;overflow-wrap:anywhere;font-size:14px;}
+.snag-record small {color:#697586;}
+@media(max-width:700px){.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+
+
+/* Station progress cards */
+
+.station-grid .station-progress-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  min-height: 150px;
+  padding: 18px;
+  margin: 0;
+  background: #ffffff;
+  color: #252d38;
+  border: 1px solid #dce2e9;
+  border-radius: 12px;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.station-grid .station-progress-card:hover {
+  background: #fafafa;
+  border-color: #e51f19;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.station-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  font-size: 17px;
+}
+
+.station-card-heading > span {
+  font-size: 24px;
+  color: #94a3b8;
+}
+
+.station-progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.station-progress-track {
+  width: 100%;
+  height: 7px;
+  background: #e5e7eb;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.station-progress-fill {
+  height: 100%;
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+.station-card-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+  padding-top: 10px;
+  border-top: 1px solid #e5e7eb;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.station-list .station-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, 250px), 1fr)
+  );
+  gap: 14px;
+}
+
+
+/* Dropbox connection panel */
+
+.dropbox-connection {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 18px;
+  margin-bottom: 24px;
+  background: #ffffff;
+  border: 1px solid #dce2e9;
+  border-radius: 12px;
+}
+
+.dropbox-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  color: #252d38;
+}
+
+.dropbox-status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.dropbox-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dropbox-actions button {
+  margin: 0;
+  padding: 9px 14px;
+  font-size: 12px;
+}
+
+.dropbox-connection small {
+  width: 100%;
+  font-size: 12px;
+}
